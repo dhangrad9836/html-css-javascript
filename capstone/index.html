@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NeuroView · MRI review (reference build)</title>
+  <meta name="description" content="A synthetic MRI study viewer built with vanilla HTML, CSS and JavaScript. Reference build for the ScanLab capstone." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1827'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%233ddbc0' stroke-width='2'/%3E%3Cpath d='M16 6v5M16 21v5M6 16h5M21 16h5' stroke='%233ddbc0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#viewer">Skip to viewer</a>
+
+  <header class="appbar">
+    <a class="brand" href="../index.html#/capstone" aria-label="Back to the ScanLab capstone brief">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="6.5"></circle>
+          <path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"></path>
+        </svg>
+      </span>
+      <span class="brand__text">Neuro<span>View</span></span>
+    </a>
+
+    <span class="tag">Reference build · synthetic data</span>
+
+    <a class="back" href="../index.html#/capstone">← Capstone brief</a>
+  </header>
+
+  <main class="workstation">
+    <aside class="panel study" aria-labelledby="studyHeading">
+      <div class="panel__head">
+        <h2 id="studyHeading">Study</h2>
+        <span class="pulse" aria-hidden="true"></span>
+      </div>
+
+      <label class="field" for="patientSelect">Patient</label>
+      <select id="patientSelect"></select>
+
+      <dl class="meta" id="studyMeta"></dl>
+
+      <div class="control">
+        <span class="field" id="sequenceLabel">Sequence</span>
+        <div class="segment" role="group" aria-labelledby="sequenceLabel">
+          <button type="button" data-seq="t1" aria-pressed="true">T1</button>
+          <button type="button" data-seq="t2" aria-pressed="false">T2</button>
+        </div>
+      </div>
+
+      <div class="keys">
+        <h3>Keyboard</h3>
+        <p><kbd>←</kbd><kbd>→</kbd> slice</p>
+        <p><kbd>M</kbd> measure · <kbd>I</kbd> inspect</p>
+        <p><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> window presets</p>
+        <p><kbd>R</kbd> reset window / level</p>
+      </div>
+    </aside>
+
+    <section class="viewer panel" id="viewer" aria-labelledby="viewerHeading">
+      <div class="viewer__head">
+        <h1 id="viewerHeading" class="sr-only">MRI slice viewer</h1>
+        <div class="tools" role="group" aria-label="Viewer tool">
+          <button type="button" data-tool="inspect" aria-pressed="true">Inspect</button>
+          <button type="button" data-tool="measure" aria-pressed="false">Measure</button>
+        </div>
+        <p class="hint" id="hint">Switch to Measure, then drag across the slice.</p>
+      </div>
+
+      <div class="stage" id="stage">
+        <canvas id="scan" width="512" height="512" role="img" aria-label="Axial MRI slice">
+          Your browser does not support the canvas element.
+        </canvas>
+        <p class="overlay overlay--tl" id="ovPatient"></p>
+        <p class="overlay overlay--tr" id="ovSeries"></p>
+        <p class="overlay overlay--bl">240 mm FOV · 3.2 mm</p>
+        <p class="overlay overlay--br" id="ovWL"></p>
+        <p class="orientation" aria-hidden="true">AXIAL</p>
+      </div>
+
+      <div class="viewer__foot">
+        <div class="slice">
+          <button type="button" id="prevSlice" aria-label="Previous slice" class="step">‹</button>
+          <input type="range" id="sliceRange" min="1" max="24" value="12" aria-label="Slice number" />
+          <button type="button" id="nextSlice" aria-label="Next slice" class="step">›</button>
+          <output id="sliceOut" for="sliceRange">12 / 24</output>
+        </div>
+
+        <div class="wl">
+          <div class="wl__row">
+            <label for="windowRange">Window</label>
+            <input type="range" id="windowRange" min="40" max="520" step="5" value="200" />
+            <output id="windowOut" for="windowRange">200</output>
+          </div>
+          <div class="wl__row">
+            <label for="levelRange">Level</label>
+            <input type="range" id="levelRange" min="0" max="255" step="1" value="100" />
+            <output id="levelOut" for="levelRange">100</output>
+          </div>
+        </div>
+
+        <div class="presets" role="group" aria-label="Window presets">
+          <button type="button" data-preset="brain">Brain</button>
+          <button type="button" data-preset="tissue">Soft tissue</button>
+          <button type="button" data-preset="bone">Bone</button>
+          <button type="button" id="resetWL" class="ghost">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel findings" aria-labelledby="findingsHeading">
+      <div class="panel__head">
+        <h2 id="findingsHeading">Findings</h2>
+      </div>
+
+      <p class="finding" id="findingText"></p>
+
+      <div class="measure-head">
+        <h3>Measurements <span class="count" id="measureCount">0</span></h3>
+        <button type="button" id="clearMeasures" class="ghost" disabled>Clear</button>
+      </div>
+
+      <ul class="measure-list" id="measureList"></ul>
+      <p class="note" id="measureEmpty">Switch to Measure and drag across the slice. Measurements are stored per slice.</p>
+
+      <p class="disclaimer">
+        <strong>Synthetic reference data.</strong> Generated in the browser for teaching.
+        Not a medical device and never for clinical use.
+      </p>
+    </aside>
+  </main>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ScanLab · HTML, CSS &amp; JavaScript for MRI-grade apps</title>
+  <meta name="description" content="A hands-on curriculum: refresh HTML and CSS, master responsive design and mobile menus, then explore JavaScript deeply and build an MRI viewer as your capstone." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d6b63'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M16 6v5M16 21v5M6 16h5M21 16h5' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Open navigation">
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+
+    <a class="brand" href="#/" aria-label="ScanLab home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="6.5"></circle>
+          <path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"></path>
+        </svg>
+      </span>
+      <span class="brand__text">Scan<span>Lab</span></span>
+    </a>
+
+    <div class="topbar__spacer"></div>
+    <p class="topbar__progress" id="topProgress">0 of 25 lessons</p>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Curriculum navigation">
+      <div class="sidebar__drawerhead">
+        <span class="brand__text">Scan<span>Lab</span></span>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+
+      <div class="sidebar__scroll">
+        <div class="sidecard">
+          <div class="sidecard__row"><span>Your progress</span><strong id="sideProgressText">0%</strong></div>
+          <div class="bar bar--brand"><span id="sideProgressBar" style="width:0%"></span></div>
+          <p class="sidecard__note" id="sideProgressNote">Start with lesson 1.</p>
+        </div>
+
+        <nav class="curriculum" id="curriculumNav"></nav>
+
+        <div class="sidebar__links">
+          <a href="#/capstone">Capstone brief</a>
+          <a href="capstone/index.html" target="_blank" rel="noopener">MRI reference app <span aria-hidden="true">↗</span></a>
+          <a href="#/playground">Playground</a>
+          <button type="button" id="resetProgress" class="linkbtn">Reset progress</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main class="main" id="main" tabindex="-1"></main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">ScanLab needs JavaScript to render lessons and run the live labs. Enable it, or run the site with a local server such as VS Code Live Server.</p>
+  </noscript>
+
+  <script src="assets/js/data/foundations.js"></script>
+  <script src="assets/js/data/responsive.js"></script>
+  <script src="assets/js/data/js-core.js"></script>
+  <script src="assets/js/data/js-advanced.js"></script>
+  <script src="assets/js/data/capstone.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/highlight.js"></script>
+  <script src="assets/js/sandbox.js"></script>
+  <script src="assets/js/views.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
